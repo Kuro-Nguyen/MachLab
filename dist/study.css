@@ -1,0 +1,69 @@
+.paperTabs{max-width:510px}
+.paperHero,.writingTop,.paperJumps,.keys,.branches,.voltList,.probes,.scoreRow,.values label span,.rubric label{display:flex;align-items:center;gap:12px}
+.paperHero{background:linear-gradient(114deg,#4d39dc,#6745f1 55%,#9160fa);color:white;justify-content:space-between;border:0;padding:28px 32px}
+.paperHero .label,.paperHero p{color:#f1edff}.paperHero p{margin-bottom:0}.paperHero .btn{flex:none}
+.paperGrid,.flowLayout,.paperLayout,.values{display:grid;gap:20px}
+.paperGrid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.paperGrid .panel{margin:0;display:flex;flex-direction:column;padding:0}
+.paperItem>div{padding:22px;flex:1;display:flex;flex-direction:column;background:linear-gradient(152deg,var(--end),white 56%);border-radius:var(--r)}
+.paperItem .label,.paperItem small{margin:0}
+.paperItem .refs{margin:auto 0 20px;align-items:start;font-size:.88rem}.paperItem h3{margin:18px 0}
+.paperItem .hint,.paperItem .row:last-child{color:var(--purple);font-weight:750}.paperItem .row:last-child{font-size:.92rem}
+.paperItem:hover{box-shadow:0 6px 18px #4032ab1c;transform:translateY(-3px)}
+.flowLayout{grid-template-columns:minmax(0,2fr) minmax(270px,1fr);margin:20px 0}
+.flowLayout .panel{margin:0 0 18px}.flowLayout .refs{margin:14px 0}.flowLayout .sideLink{padding:12px}
+.flowLayout .sideLink+.sideLink{margin-top:6px}
+.darkboard,.model{border-radius:16px;padding:8px 12px 14px;text-align:center;background-color:#191e38;background-image:radial-gradient(#ffffff14 .9px,transparent 1px);background-size:16px 16px;color:white}
+.darkboard small,.model small{color:#c8d3ec}.darkboard svg{display:block;width:100%;margin:auto;max-height:380px}
+.netsvg .silk{font-size:17px;font-weight:700;paint-order:stroke;stroke:#191e38;stroke-width:5px;stroke-linejoin:round}
+#readout{font-weight:700;color:#74efd6;font-size:.98rem}
+.march{stroke:#56ffe1;stroke-dasharray:1 19;stroke-width:5.5px;stroke-linecap:round;animation:march var(--rate) infinite linear}
+.march.rev{animation-direction:reverse}
+
+.potential .march{display:none}.frozen .march{animation-play-state:paused}
+@keyframes march{to{stroke-dashoffset:-20}}
+.drift{animation-name:diffuse;animation-iteration-count:infinite;animation-timing-function:linear}
+@keyframes diffuse{0%{transform:translateX(0);opacity:0}10%,75%{opacity:1}100%{transform:translateX(var(--dx));opacity:0}}
+.bench{background:#fff}.bench .controls{margin:20px 0 15px}.controls output{font-weight:800;color:var(--purple)}
+.controls .btn{padding:10px 13px;min-height:40px}.controls .square{background:var(--pale);color:var(--purple);flex:none}
+.viewModes{background:#f5f5fa;border:none;display:grid;grid-template-columns:repeat(3,1fr);margin:8px 0 15px}
+.viewModes button,.paperJumps button,.branches button,.keys button,.forms button,.voltList span{font-size:.91rem;border-radius:10px;padding:9px 11px;font-weight:700}
+.viewModes .on{color:var(--purple);background:white;box-shadow:0 1px 6px #1b144520}
+.forms,.branches,.voltList,.keys,.paperJumps{flex-wrap:wrap;gap:7px}
+.forms{margin-bottom:15px}
+.branches button,.voltList span,.keys button,.forms button,.paperJumps button{background:#f4f5fa;color:#41465e}
+.branches button.on,.forms button.on,.paperJumps button.on{background:var(--purple);color:white}
+.branches button b{font-size:.87rem;font-weight:600;margin-left:3px}.branches button:hover,.keys button:hover,.paperJumps button:hover,.forms button:hover{box-shadow:0 0 0 1px var(--purple)}
+#principle{margin-bottom:8px}
+.probes{justify-content:space-around}.probes label{color:#b52950;font-size:.87rem;font-weight:750}.probes label:last-child{color:#262946}
+.probes select{display:block;appearance:none;background:#f5f6fb url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='m5 8 5 5 5-5' fill='none' stroke='%23403864' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 10px center/18px;border:1px solid var(--line);font:inherit;color:inherit;border-radius:10px;width:126px;padding:10px 32px 10px 12px;margin:4px 0}
+.reading{margin:12px 0 14px;background:#e0faf3;padding:13px;border-radius:14px;text-align:center;font-weight:800;color:#11664f}
+.voltList span{font-weight:600}
+.writingTop{flex-direction:column;align-items:stretch;position:sticky;z-index:3;top:78px;background:#f7f8fc;padding:10px 0 14px}
+.writingTop>.row{border-radius:16px;background:white;padding:10px 18px;border:1px solid var(--line)}
+.writingTop .btn{min-height:38px;padding:10px 16px;font-size:.93rem}
+.paperJumps{flex-wrap:nowrap;overflow:auto}.paperJumps button{flex:auto;background:#edeef6;white-space:nowrap}.paperJumps button span{margin-left:5px}
+#wGrade{font-size:1.2rem;font-weight:800;color:var(--purple)}
+.paperLayout{grid-template-columns:minmax(0,1.02fr) minmax(0,1fr);align-items:start}
+.paperLayout>.panel{margin:0}.problem .refs{margin:6px 0 15px}
+.problem .darkboard{margin:12px 0}.problem .bench{padding:0;border:0;box-shadow:none}
+.workPad textarea{margin:12px 0 8px;min-height:130px}.keys button{padding:5px 10px;min-width:32px;font-size:1rem}
+.sketch{margin-top:18px}.sketch .row{margin-bottom:8px}
+.sketchArea{width:100%;border-radius:13px;display:block;background:radial-gradient(#c6cde4 1px,transparent 1px) 0 0/15px 15px #fcfcff;border:1px solid var(--line);touch-action:none;cursor:crosshair;user-select:none;margin-bottom:9px}
+.sketchArea.fixed{touch-action:auto;cursor:default}
+.values{margin-top:12px;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.values label{font-size:.88rem;font-weight:700;display:flex;flex-direction:column;justify-content:space-between}
+.values label span{border-radius:10px;background:#f7f8fc;border:1px solid var(--line);padding:10px;gap:3px;color:#676b85;margin-top:6px}
+.values input{width:100%;min-width:0;background:transparent;border:0;outline:none;color:#222448;font-size:1rem}
+.values label span:focus-within{border-color:var(--purple)}
+.scoreRow{padding:12px 15px;background:#f5f6fb;border-radius:12px;margin-bottom:10px;font-size:.94rem}
+.scoreRow.right svg,.scoreRow.right>b{color:#047356}.scoreRow.miss svg{color:#bc3c2e}.scoreRow .grow{min-width:0}.scoreRow>b{flex:none}
+.rubric{margin-top:18px;padding:16px;background:#f5f3ff;border-radius:14px}
+.rubric label{align-items:start;cursor:pointer;margin:14px 0}
+.rubric input{width:19px;height:19px;flex-shrink:0;accent-color:var(--purple);margin:4px 0 0}
+.rubric #selfScore{color:#5e3bca;font-weight:700;border-top:1px solid #dad4fc;padding-top:10px;margin:0}
+@media(max-width:1000px){.paperGrid{grid-template-columns:repeat(2,minmax(0,1fr))}.paperLayout{grid-template-columns:1fr}.problem .darkboard{max-width:670px;margin:14px auto}.paperHero{flex-wrap:wrap}.paperJumps button{font-size:.86rem}}
+@media(max-width:850px){.writingTop{top:65px}.flowLayout{grid-template-columns:1fr}.paperGrid{gap:13px}.writingTop strong{font-size:.95rem}.paperGrid .paperItem>div{padding:17px}}
+@media(max-width:650px){.paperGrid{grid-template-columns:1fr}.paperHero{padding:20px}.writingTop strong{font-size:.83rem}.writingTop .row{padding:9px 11px}.writingTop .btn{padding:9px 12px}.netsvg .silk{font-size:20px}.bench .controls{flex-wrap:wrap}.controls .grow{flex-basis:100%}.darkboard{padding:6px 3px 12px}.viewModes button{font-size:.84rem;padding:10px 2px}.values{grid-template-columns:1fr}.values label{flex-direction:row;align-items:center;gap:10px}.values label span{width:46%;flex-shrink:0}.probes select{width:90px;padding-left:8px}.probes{gap:7px}.probes .text{font-size:.84rem}.bench .forms{gap:5px}.forms button{padding:8px;font-size:.81rem}.branches button,.voltList span{font-size:.855rem;padding:7px 9px}.writingTop{gap:5px}.paperItem h3{margin:12px 0}.paperTabs a{font-size:.91rem}.workPad .btn{font-size:.9rem}.paperJumps{scrollbar-width:thin}.paperJumps button{font-size:.8rem}}
+#branchNote{background:#f0edff;color:#4e389e;padding:10px 14px;border-radius:12px;margin-bottom:12px;font-size:.94rem;font-weight:650}
+.values label span{white-space:nowrap}.values input{flex:1;width:0}
+@media(max-width:450px){.paperJumps{scroll-snap-type:x mandatory}.paperJumps button{scroll-snap-align:center}.writingTop .btn{font-size:.84rem}.writingTop #time{font-size:1.05rem}}

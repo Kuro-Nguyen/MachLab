@@ -1,0 +1,26 @@
+rules_version = '2';
+// Private, versioned snapshots, one immutable UID path per account.
+// 'study' holds lesson progress, personal notes and MCQ state, 'paper-N' one submission.
+// The payload is opaque to the server and is never a trusted grade or permission.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isAuthenticated() { return request.auth != null; }
+    function isOwner(uid) { return isAuthenticated() && request.auth.uid == uid; }
+    function validKey(key) { return key == 'study' || key.matches('paper-([0-9]|[1-5][0-9]|60)'); }
+    function validSnapshot() {
+      let d = request.resource.data;
+      return d.keys().hasAll(['payload','rev','updatedAt']) &&
+        d.keys().hasOnly(['payload','rev','updatedAt']) &&
+        d.payload is string && d.payload.size() > 1 && d.payload.size() <= 850000 &&
+        d.rev is int && d.rev >= 1 && d.rev < 2147483647 &&
+        d.updatedAt == request.time;
+    }
+    match /users/{uid}/studyData/{key} {
+      allow get: if isOwner(uid) && validKey(key);
+      allow list: if isOwner(uid) && request.query.limit <= 62;
+      allow create: if isOwner(uid) && validKey(key) && validSnapshot() && request.resource.data.rev == 1;
+      allow update: if isOwner(uid) && validKey(key) && validSnapshot() &&
+                       request.resource.data.rev == resource.data.rev + 1;
+    }
+  }
+}

@@ -1,0 +1,20 @@
+.quizChips{padding:5px;border:1px solid var(--line)}.quizMain{gap:22px;margin-top:22px}.quizSizes{padding:14px 0 18px;justify-content:space-between;flex-wrap:wrap}
+.quizSizes>b,.choiceTop strong{font-size:.92rem;color:#565b74}.quizSizes .row{gap:6px;flex-wrap:wrap}.quizSizes button{font-weight:750;background:white;font-size:.93rem;min-width:48px;border:1px solid var(--line);border-radius:11px;min-height:39px;padding:6px 13px}
+.quizSizes button.current,.quizSizes button:hover{background:var(--purple);border-color:var(--purple);color:white}
+.practiceGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.practiceGrid .practiceCard{--tone:#6144e8;--wash:#ece8ff;--start:#f3f1ff;display:flex;flex-direction:column;margin:0;padding:22px;border:1px solid var(--wash);background:linear-gradient(150deg,var(--start),white 56%);min-width:0}
+.practiceGrid .level1{--tone:#08756a;--wash:#d4f6ef;--start:#e7fbf6}
+.practiceCard .row:first-child span{display:grid;place-items:center;border-radius:15px;width:48px;height:48px;background:var(--wash);color:var(--tone)}
+.practiceCard .row:first-child strong{font-size:.98rem;color:var(--tone)}
+.practiceCard h2{margin-top:15px;font-size:1.45rem}.practiceCard p{margin:6px 0 17px;line-height:1.54;color:#53576a}
+.practiceCard .cardInfo{margin-top:auto;font-size:.89rem;color:#656881}.practiceCard .cardInfo b{color:var(--ink)}
+.practiceCard .track{height:8px;margin:8px 0 19px}.practiceCard .track i,.practiceCard .btn{background:var(--tone)}
+.practiceCard .btn:hover{filter:brightness(1.1)}.mixRow{flex-wrap:wrap;padding:18px 22px}.mixRow p{margin:3px 0 0;color:var(--muted)}
+.quizHelp{font-size:.91rem;line-height:1.55;color:var(--muted);align-items:start}.quizHelp svg{color:var(--purple);margin-top:2px}.quizScore{color:#4a41aa}
+.savedQuiz{margin:18px 0;max-height:260px;overflow:auto;border-radius:16px;background:white;border:1px solid #dbd4fa}
+.savedQuiz>.row{padding:13px 19px;border-bottom:1px solid var(--line);flex-wrap:wrap}.savedQuiz>.row:last-child{border-bottom:0}
+.savedQuiz small{display:block;color:var(--muted);font-size:.88rem}
+.savedQuiz .btn{font-size:.93rem;min-height:39px;padding:8px 14px}.savedQuiz .square{color:var(--muted)}
+.quizBack a{margin-left:auto;color:var(--purple)}#quizBar .track{margin-top:15px}.quizMain .panel h3 svg{color:var(--purple)}.quizMain .panel.warm h3 svg{color:#b36d00}
+@media(min-width:851px) and (max-width:1050px){.quizMain{gap:14px}.practiceGrid .practiceCard{padding:17px}.practiceGrid{gap:11px}.quizSizes .row{gap:4px}.quizSizes button{padding:6px 9px;min-width:39px}.practiceCard .cardInfo{font-size:.83rem}}
+@media(max-width:650px){.practiceGrid{grid-template-columns:1fr;gap:14px}.practiceGrid .practiceCard{padding:17px}.practiceCard .row:first-child span{width:40px;height:40px}.practiceCard h2{font-size:1.3rem;margin-top:9px}.practiceCard p{margin-bottom:14px}.practiceCard .track{margin-bottom:14px}.quizSizes{gap:8px}.quizSizes .row{width:100%}.quizSizes button{padding:6px 7px;min-width:0;flex:1}.quizSizes button:last-child{flex:1.9;white-space:nowrap}.choiceTop h2{font-size:1.3rem}.choiceTop strong{font-size:.86rem}.mixRow .btn{width:100%}.savedQuiz>.row{padding:13px}.quizScore,.quizBack a,.quizBack button{font-size:.86rem}.quizChips a{font-size:.88rem;padding:8px 10px}.quizMain{margin-top:16px}.quizMain aside{margin-top:15px}.lesson .tabs a{font-size:.83rem}}
