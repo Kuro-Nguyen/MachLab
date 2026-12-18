@@ -36,7 +36,7 @@ const popup=$('#popup')
 function modal(title,body){if(!body.includes("bigSlide"))popup.className="";popup.innerHTML=`<div class="row spread"><h2>${title}</h2>${btn(ic('x'),'close','square','Đóng')}</div>${body}`;if(!popup.open)popup.showModal();popup.scrollTop=0}
 const fired=()=>`<svg width="22" height="26" viewBox="0 0 24 28" aria-hidden="true"><path fill="#ff782c" d="M8 1C14 4 16 7 16 12Q19 11 19 7C28 19 20 27 12 27S-2 20 4 10Q5 14 8 13Q11 8 8 1Z"/><path fill="#ffcd40" d="M13 13C15 18 19 19 16 24Q12 29 8 24Q5 20 10 16L10 20Q13 17 13 13Z"/></svg>`
 function head(active){
-$('header').innerHTML=`<div class="wrap nav">${link('<img width="40" height="40" src="logo.svg" alt=""><b>Mạch<span>Lab</span></b>','home','brand')}<nav>${join(nav,([r,i,t])=>link(ic(i,19)+t,r,active===r?'active':''))}</nav><div class="row tools">${btn(ic("messages-square",19)+"<span>Hỏi AI</span>","tutor","askBtn","Hỏi AI về bài học")}${btn(ic('search',22),'find','square','Tìm bài học (Ctrl + K)')}${btn(fired()+streak(),'profile','streak','Chuỗi ngày học')}${btn(accountBadge(),'profile','account','Tài khoản và tiến độ')}</div></div>`
+$('header').innerHTML=`<div class="wrap nav">${link('<img width="40" height="40" src="logo.svg" alt=""><b>Mạch<span>Lab</span></b>','home','brand')}<nav>${join(nav,([r,i,t])=>link(ic(i,19)+t,r,active===r?'active':''))}</nav><div class="row tools">${btn(ic("messages-square",19)+"<span>Hỏi AI</span>","tutor","askBtn","Hỏi AI về bài học")}${btn(ic('search',22),'find','square','Tìm bài học (Ctrl + K)')}${btn(fired()+streak(),'profile','streak','Chuỗi ngày học')}${btn(accountBadge(),'auth/open','account','Tài khoản và tiến độ')}</div></div>`
 $('footer').innerHTML=`<div class="wrap row spread"><span>CE124 · Các thiết bị và mạch điện tử</span>${btn(ic('library',17)+'Nguồn học liệu','sources','text')}</div>${noStore?'<p>Trình duyệt đang chặn lưu tiến độ.</p>':''}`
 }
 function traces(n=0){return `<svg class="traces" viewBox="0 0 400 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round"><path d="M-5 134H48L78 104H122M0 121H40L70 91H99L126 64H148M82 156V143L106 119H155M266 -5V23L302 59H343L382 20H405M402 80H362L341 101H302M326 154V132L358 100H405M405 125H375L349 151M305 -5V11L325 31H343M412 65H376L407 34M118 0V12L144 38H165"/>${join([[122,104],[148,64],[155,119],[302,101],[343,31],[165,38],[99,91],[343,59]],([x,y])=>`<circle cx="${x}" cy="${y}" r="3.5"/>`)}</g></svg>`}
@@ -68,7 +68,7 @@ function nextLesson(l){
 let n=ls[l.id+1];return !done(l)?link('Hoàn thành phần còn thiếu',resume(l)):n&&n.c===l.c?link('Bài tiếp theo',resume(n)):link('Tổng kết chương','chapter/'+l.c)
 }
 function lesson(l,tab){
-let {id,c,k,data:[t,s,h,e,f,w,trap]}=l;S.last=id;save()
+let {id,c,k,data:[t,s,h,e,f,w,trap]}=l;if(!applyingCloud){S.last=id;save()}
 let tabbar=join(['Bài học','Lý thuyết','Vận dụng'],(s,i)=>link(([S.read[id],S.correct[id*2],S.correct[id*2+1]][i]?ic('circle-check',17):`<b>${i+1}</b>`)+s,`lesson/${id}/${i}`,tab===i?'on':''))
 return `<div class="row spread">${crumb('chapter/'+c,chapters[c])}${btn(ic(S.stars[id]?'bookmark-check':'bookmark')+(S.stars[id]?'Đã lưu':'Lưu bài'),'star/'+id,'text star')}</div>
 ${id===0&&tab===0?`<div class="first">${btn(ic("lightbulb",18)+"Mới học? Xem cách đọc mạch trong 3 phút","basic","text")}</div>`:""}${small(`Chương ${pad(c+1)} · Bài ${pad(k+1)} / ${group(c).length}`)}${title(t)}

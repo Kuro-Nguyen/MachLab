@@ -28,3 +28,6 @@ coverage/
 .tmp/
 dist/vendor/
 *.local.*
+.vercel/
+.vercel-output/
+*auth.local.json

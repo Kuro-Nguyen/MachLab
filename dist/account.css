@@ -20,3 +20,28 @@
 .signinHint{font-size:.9rem;color:var(--purple);white-space:nowrap}
 @media(max-width:1250px){.signinHint{display:none}}
 @media(max-width:680px){.wFilters button{padding:8px 11px}.paperTools h2{font-size:1.26rem}.paperTools .row{gap:8px}.userPanel{padding:14px}.account .userInitial{height:33px;width:33px}.darkboard{padding:6px}.paperHero{padding:20px}}
+.gLogin{display:flex;align-items:center;justify-content:center;gap:12px;border:1px solid #aeb4c4;border-radius:13px;color:#22283a;background:#fff;min-height:48px;padding:10px 18px;font-weight:700;font-size:1rem;width:100%}
+.gLogin:disabled{opacity:.68;cursor:progress}.gLogin:hover:not(:disabled){background:#f6f8ff;border-color:#7162cf}
+.gLogin svg{flex:none}.altLogin{display:flex;gap:12px;align-items:center;justify-content:center;color:var(--muted);font-size:.9rem}
+.altLogin:before,.altLogin:after{content:"";height:1px;background:var(--line);flex:1}
+#authForm input,#authForm button{min-width:0}#authForm .userCheck{line-height:1.5;font-size:.92rem}
+@media(max-width:640px){.authForm{gap:12px}.authForm p{font-size:.95rem;margin:0}.authForm small{font-size:.85rem}.authForm .actions{margin:0;gap:12px}}
+
+/* Keep account access in the phone toolbar, even below 430px. */
+@media(max-width:520px){
+ .tools .account{display:flex;padding:0;border:0;min-height:40px;justify-content:center}
+ .tools .account .avatar{display:none}
+ .tools .account .signinHint{display:inline-block;font-size:.875rem;padding:7px 9px;border:1px solid #ddd6ff;border-radius:12px}
+ .tools .streak{display:none}
+ .tools .square{padding:6px;width:34px}
+ .tools .askBtn{padding:9px}
+ .tools .askBtn span{display:none}
+ .tools .askBtn svg{display:block}
+ .nav .tools{gap:6px}
+}
+@media(max-width:375px){
+ .nav .brand{font-size:1.1rem;gap:5px}
+ .nav .brand img{width:28px;height:28px}
+ .tools .account .signinHint{padding:7px 6px}
+ .nav .tools{gap:3px}
+}
