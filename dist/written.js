@@ -123,7 +123,7 @@ let q=w.ids[w.pos],d=w.data[q],t=w.done?'Đã nộp · '+w.date:w.deadline?'Đan
 return `${crumb('written','Danh sách đề')}<div class="writingTop"><div class="row spread"><strong>${t}</strong>${w.done?`<strong id="wGrade">${grade(w)}/10</strong>`:w.deadline?`<strong id="time">${timeText(Math.max(0,Math.ceil((w.deadline-Date.now())/1000)))}</strong>`:ic('pencil-line')}
 ${w.done?btn('Làm lại','redo','text'):btn('Nộp bài','handin','btn')}</div>
 ${w.ids.length>1?`<div class="paperJumps">${join(w.ids,(a,j)=>btn(`${j+1} · ${chapters[paperChapter(a)]} ${w.done?`<span id="pt${j}">${points(a,w.data[a])}/10</span>`:w.data[a].nums.every(x=>x.trim())?'✓':''}`,'wp/'+j,w.pos===j?'on':''))}</div>`:''}</div>
-<div class="paperLayout"><section class="panel problem">${showQuestion(q)}
+<div class="paperLayout" data-topic="${paperChapter(q)}"><section class="panel problem">${showQuestion(q)}
 ${w.done?`<div class="tip">${ic('info',21)}<span>Điểm gồm phần số tự động và phần bạn tự đánh giá. ${w.ids.length>1?'Điểm đầu trang là trung bình 6 bài.':''}</span></div>${q<12?explorer(q):''}`:''}
 </section><section class="panel workPad">${w.done?solution(q,d):paperEditor(q,d)}
 <div class="row actions">${w.pos?btn('Câu trước','wp/'+(w.pos-1),'btn light'):''}${w.pos+1<w.ids.length?btn('Câu tiếp theo','wp/'+(w.pos+1)):w.done?link('Chọn đề khác','written'):btn('Nộp và xem lời giải','handin')}</div></section></div>`

@@ -113,7 +113,7 @@ return [plot(t=>1/Math.sqrt(1+(10**(t*5)/bw)**2),null,Math.log10(bw)/5,'1 kHz đ
 const labMap=[0,1,1,2,2,2,3,4,5,5,7,5,5,5,6,6,6,6,7,7,7,8,9,9,9,9,9,21,10,11,12,12,11,24,13,13,23,14,15,16,22,17,18,20,19,19,20,20]
 function labShell(k,inline){
 let [c,t,d,inputs,fn,task]=labs[k]
-return `<section class="lab" data-lab="${k}"><div class="row spread">${small('Mô phỏng tương tác')}${btn(ic('rotate-ccw',18),'labreset','square','Đặt lại')}</div><h3>${t}</h3><p>${d}</p><div class="scope"></div><div class="sliders">${join(inputs,([name,unit,min,max,step,value])=>`<label><span class="row spread">${name}<output></output></span><input type="range" aria-label="${name}" min="${min}" max="${max}" step="${step}" value="${value}"></label>`)}</div>
+return `<section class="lab" data-topic="${c}" data-lab="${k}"><div class="row spread">${small('Mô phỏng tương tác')}${btn(ic('rotate-ccw',18),'labreset','square','Đặt lại')}</div><h3>${t}</h3><p>${d}</p><div class="scope"></div><div class="sliders">${join(inputs,([name,unit,min,max,step,value])=>`<label><span class="row spread">${name}<output></output></span><input type="range" aria-label="${name}" min="${min}" max="${max}" step="${step}" value="${value}"></label>`)}</div>
 <div class="mission"><p><b>${S.labwins[k]?'Đã vượt thử thách':'Thử thách'}</b> · ${task}</p><div class="row actions">${btn('Kiểm tra','testlab')}${inline?link('Phòng lab','lab/'+c+'/'+k,'text'):''}</div><div role="status" class="report"></div></div></section>`
 }
 function updateLab(test=false){

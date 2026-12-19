@@ -1,5 +1,5 @@
 .paperTabs{max-width:510px}
-.paperHero,.writingTop,.paperJumps,.keys,.branches,.voltList,.probes,.scoreRow,.values label span,.rubric label{display:flex;align-items:center;gap:12px}
+.paperHero,.writingTop,.paperJumps,.keys,.branches,.voltList,.probes,.scoreRow,.values label span:not(.ce-copy),.rubric label{display:flex;align-items:center;gap:12px}
 .paperHero{background:linear-gradient(114deg,#4d39dc,#6745f1 55%,#9160fa);color:white;justify-content:space-between;border:0;padding:28px 32px}
 .paperHero .label,.paperHero p{color:#f1edff}.paperHero p{margin-bottom:0}.paperHero .btn{flex:none}
 .paperGrid,.flowLayout,.paperLayout,.values{display:grid;gap:20px}
@@ -52,9 +52,9 @@
 .sketchArea{width:100%;border-radius:13px;display:block;background:radial-gradient(#c6cde4 1px,transparent 1px) 0 0/15px 15px #fcfcff;border:1px solid var(--line);touch-action:none;cursor:crosshair;user-select:none;margin-bottom:9px}
 .sketchArea.fixed{touch-action:auto;cursor:default}
 .values{margin-top:12px;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.values label{font-size:.88rem;font-weight:700;display:flex;flex-direction:column;justify-content:space-between}
-.values label span{border-radius:10px;background:#f7f8fc;border:1px solid var(--line);padding:10px;gap:3px;color:#676b85;margin-top:6px}
+.values label span:not(.ce-copy){border-radius:10px;background:#f7f8fc;border:1px solid var(--line);padding:10px;gap:3px;color:#676b85;margin-top:6px}
 .values input{width:100%;min-width:0;background:transparent;border:0;outline:none;color:#222448;font-size:1rem}
-.values label span:focus-within{border-color:var(--purple)}
+.values label span:not(.ce-copy):focus-within{border-color:var(--purple)}
 .scoreRow{padding:12px 15px;background:#f5f6fb;border-radius:12px;margin-bottom:10px;font-size:.94rem}
 .scoreRow.right svg,.scoreRow.right>b{color:#047356}.scoreRow.miss svg{color:#bc3c2e}.scoreRow .grow{min-width:0}.scoreRow>b{flex:none}
 .rubric{margin-top:18px;padding:16px;background:#f5f3ff;border-radius:14px}
@@ -63,7 +63,7 @@
 .rubric #selfScore{color:#5e3bca;font-weight:700;border-top:1px solid #dad4fc;padding-top:10px;margin:0}
 @media(max-width:1000px){.paperGrid{grid-template-columns:repeat(2,minmax(0,1fr))}.paperLayout{grid-template-columns:1fr}.problem .darkboard{max-width:670px;margin:14px auto}.paperHero{flex-wrap:wrap}.paperJumps button{font-size:.86rem}}
 @media(max-width:850px){.writingTop{top:65px}.flowLayout{grid-template-columns:1fr}.paperGrid{gap:13px}.writingTop strong{font-size:.95rem}.paperGrid .paperItem>div{padding:17px}}
-@media(max-width:650px){.paperGrid{grid-template-columns:1fr}.paperHero{padding:20px}.writingTop strong{font-size:.83rem}.writingTop .row{padding:9px 11px}.writingTop .btn{padding:9px 12px}.netsvg .silk{font-size:20px}.bench .controls{flex-wrap:wrap}.controls .grow{flex-basis:100%}.darkboard{padding:6px 3px 12px}.viewModes button{font-size:.84rem;padding:10px 2px}.values{grid-template-columns:1fr}.values label{flex-direction:row;align-items:center;gap:10px}.values label span{width:46%;flex-shrink:0}.probes select{width:90px;padding-left:8px}.probes{gap:7px}.probes .text{font-size:.84rem}.bench .forms{gap:5px}.forms button{padding:8px;font-size:.81rem}.branches button,.voltList span{font-size:.855rem;padding:7px 9px}.writingTop{gap:5px}.paperItem h3{margin:12px 0}.paperTabs a{font-size:.91rem}.workPad .btn{font-size:.9rem}.paperJumps{scrollbar-width:thin}.paperJumps button{font-size:.8rem}}
+@media(max-width:650px){.paperGrid{grid-template-columns:1fr}.paperHero{padding:20px}.writingTop strong{font-size:.83rem}.writingTop .row{padding:9px 11px}.writingTop .btn{padding:9px 12px}.netsvg .silk{font-size:20px}.bench .controls{flex-wrap:wrap}.controls .grow{flex-basis:100%}.darkboard{padding:6px 3px 12px}.viewModes button{font-size:.84rem;padding:10px 2px}.values{grid-template-columns:1fr}.values label{flex-direction:row;align-items:center;gap:10px}.values label span:not(.ce-copy){width:46%;flex-shrink:0}.probes select{width:90px;padding-left:8px}.probes{gap:7px}.probes .text{font-size:.84rem}.bench .forms{gap:5px}.forms button{padding:8px;font-size:.81rem}.branches button,.voltList span{font-size:.855rem;padding:7px 9px}.writingTop{gap:5px}.paperItem h3{margin:12px 0}.paperTabs a{font-size:.91rem}.workPad .btn{font-size:.9rem}.paperJumps{scrollbar-width:thin}.paperJumps button{font-size:.8rem}}
 #branchNote{background:#f0edff;color:#4e389e;padding:10px 14px;border-radius:12px;margin-bottom:12px;font-size:.94rem;font-weight:650}
-.values label span{white-space:nowrap}.values input{flex:1;width:0}
+.values label span:not(.ce-copy){white-space:nowrap}.values input{flex:1;width:0}
 @media(max-width:450px){.paperJumps{scroll-snap-type:x mandatory}.paperJumps button{scroll-snap-align:center}.writingTop .btn{font-size:.84rem}.writingTop #time{font-size:1.05rem}}

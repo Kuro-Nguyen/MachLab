@@ -18,7 +18,7 @@ const slides=[[2,10],[2,12],[2,23],[2,30],[2,31],[2,36],[2,39],[2,49],[3,8],[3,1
 function studyFigure(id){
  const exact={2:14,3:15,4:0,5:16,6:17,7:1,9:21,11:23,12:25,13:26,14:22,15:24,16:27,17:28,18:35,19:33,20:34,21:36,23:37,24:41,25:44,26:42,27:40,28:43,29:45,31:47,32:46,33:52,34:9,35:49,36:48,37:50,38:51,42:53,44:57,45:55,46:56,47:59}
  const q=exact[id]
- if(q===undefined)return '<div class="panel tint"><h3>'+esc(ls[id].data[0])+'</h3><p>'+esc(ls[id].data[4])+'</p></div>'
+ if(q===undefined)return '<div class="panel tint" data-topic="'+ls[id].c+'"><h3>'+esc(ls[id].data[0])+'</h3><div class="formula">'+esc(ls[id].data[4])+'</div></div>'
  return '<div class="darkboard">'+(q<12?board(q).drawing:examDiagram(papers[q]))+'<small>'+esc(papers[q][0])+'</small></div>'
 }
 function slideCard(id){
@@ -72,12 +72,12 @@ let {id,c,k,data:[t,s,h,e,f,w,trap]}=l;if(!applyingCloud){S.last=id;save()}
 let tabbar=join(['Bài học','Lý thuyết','Vận dụng'],(s,i)=>link(([S.read[id],S.correct[id*2],S.correct[id*2+1]][i]?ic('circle-check',17):`<b>${i+1}</b>`)+s,`lesson/${id}/${i}`,tab===i?'on':''))
 return `<div class="row spread">${crumb('chapter/'+c,chapters[c])}${btn(ic(S.stars[id]?'bookmark-check':'bookmark')+(S.stars[id]?'Đã lưu':'Lưu bài'),'star/'+id,'text star')}</div>
 ${id===0&&tab===0?`<div class="first">${btn(ic("lightbulb",18)+"Mới học? Xem cách đọc mạch trong 3 phút","basic","text")}</div>`:""}${small(`Chương ${pad(c+1)} · Bài ${pad(k+1)} / ${group(c).length}`)}${title(t)}
-<div class="twocol lesson"><section><div class="tabs">${tabbar}</div>
+<div class="twocol lesson" data-topic="${c}"><section><div class="tabs">${tabbar}</div>
 ${tab===0?`<article class="panel"><h3 class="hook">${esc(h)}</h3>${paras(e)}<div class="formula">${esc(f)}</div>
 ${slideCard(id)}${labLink(flowsFor[id])}${labShell(labMap[id],true)}
 <h3 class="row">${ic('pencil-line')}Ví dụ từng bước</h3>${steps(w)}
 <div class="tip">${ic('lightbulb',24)}<div><b>Điểm dễ nhầm</b>${paras(trap)}</div></div>${ref(l)}
-${btn('Kiểm tra lý thuyết','read/'+id,'btn full')}</article>`:`<div class="panel" id="qa">${question(lessonPick(id,tab-1),'lesson')}</div>`}</section>
+${btn('Kiểm tra lý thuyết','read/'+id,'btn full')}</article>`:`<div class="panel" id="qa" data-topic="${c}">${question(lessonPick(id,tab-1),'lesson')}</div>`}</section>
 <aside><div class="panel tint"><h3>Đọc mạch từ đầu</h3><p>Chưa quen ký hiệu, cách đổi đơn vị hay tính dòng điện?</p>${btn("Xem hướng dẫn","basic","btn")}</div><div class="panel"><h3>${ic('notebook-pen')} Ghi chú của bạn</h3><textarea data-note="${id}" rows="4" placeholder="Ghi lại cách nhớ hoặc điều còn thắc mắc…">${esc(S.note[id])}</textarea><small>Ghi chú tự lưu theo hồ sơ hiện tại</small></div>
 <div class="panel"><h3>Trong chương này</h3>${join(group(c),x=>link(`<span>${done(x)?ic('circle-check',16):pad(x.k+1)}</span>${x.data[0]}`,resume(x),'sideLink '+(x.id===id?'here':'')))}</div>${gameCard(c)}</aside></div>`
 }
@@ -107,7 +107,7 @@ ${join([0,7,14,21,28],(v,k)=>`<h3 class="week">${k===4?'Nước rút':'Tuần '+
 }
 function notes(tab=0){
 let selection=ls.filter(l=>!tab||(tab===1?S.stars[l.id]:S.note[l.id]?.trim()))
-return `${title('Sổ tay','Tra công thức, xem lại bài đã lưu và những ghi chú bạn viết trong từng bài.')}<div class="tabs">${join(['Công thức','Đã lưu','Ghi chú'],(t,i)=>link(t,'notes/'+i,i===tab?'on':''))}</div>${searchBox()}<div id="items">${selection.length?join(selection,l=>`<section class="panel entry"><div class="row spread">${small(`${chapters[l.c]} · Bài ${pad(l.k+1)}`)}${link('Mở bài','lesson/'+l.id+'/0','text')}</div><h3>${l.data[0]}</h3>${tab===2?`<p class="note">${esc(S.note[l.id])}</p>`:`<div class="formula">${esc(l.data[4])}</div><details><summary>Ví dụ áp dụng</summary>${steps(l.data[5])}${ref(l)}</details>`}</section>`):'<p>Hãy mở một bài học để lưu bài hoặc viết ghi chú.</p>'}</div>`
+return `${title('Sổ tay','Tra công thức, xem lại bài đã lưu và những ghi chú bạn viết trong từng bài.')}<div class="tabs">${join(['Công thức','Đã lưu','Ghi chú'],(t,i)=>link(t,'notes/'+i,i===tab?'on':''))}</div>${searchBox()}<div id="items">${selection.length?join(selection,l=>`<section class="panel entry" data-topic="${l.c}" data-filter="${esc([l.data[0],tab===2?S.note[l.id]:l.data.slice(4,6).join(' '),chapters[l.c],l.data[1]].join(' '))}"><div class="row spread">${small(`${chapters[l.c]} · Bài ${pad(l.k+1)}`)}${link('Mở bài','lesson/'+l.id+'/0','text')}</div><h3>${l.data[0]}</h3>${tab===2?`<p class="note">${esc(S.note[l.id])}</p>`:`<div class="formula">${esc(l.data[4])}</div><details><summary>Ví dụ áp dụng</summary>${steps(l.data[5])}${ref(l)}</details>`}</section>`):'<p>Hãy mở một bài học để lưu bài hoặc viết ghi chú.</p>'}</div>`
 }
 function searchBox(){return `<label class="search">${ic('search')}<input type="search" aria-label="Tìm kiếm" placeholder="Tìm bài học, công thức…" id="search"></label><p hidden id="nothing">Không có kết quả phù hợp.</p>`}
 function find(){modal('Tìm nhanh',searchBox()+`<div class="flat">${join(ls,l=>`<div data-filter="${esc(l.data.slice(0,5).join(' '))}">${lessonRow(l)}</div>`)}</div>`);popup.querySelector('input').focus()}
@@ -216,7 +216,7 @@ if(t.dataset.note!=null){S.note[t.dataset.note]=t.value;save()}
 if(t.closest('.lab'))updateLab()
 if(t.id==='search'){
 let root=t.closest('dialog,main'),found=false
-root.querySelectorAll('.entry,[data-filter]').forEach(x=>{x.hidden=!norm(x.dataset.filter||x.textContent).includes(norm(t.value.trim()));if(!x.hidden)found=true})
+root.querySelectorAll('.entry,[data-filter]').forEach(x=>{x.hidden=!norm((x.dataset.filter||'')+' '+x.textContent).replaceAll('_','').includes(norm(t.value.trim()).replaceAll('_',''));if(!x.hidden)found=true})
 root.querySelector('#nothing').hidden=found
 }
 })

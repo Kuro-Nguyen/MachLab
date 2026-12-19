@@ -1,0 +1,48 @@
+/* Keep units upright, labels case-sensitive and base + index on one line. */
+.ce-symbol {
+  display:inline;
+  font-style:normal;
+  white-space:nowrap;
+  text-transform:none;
+  letter-spacing:normal;
+  font-variant-numeric:lining-nums;
+}
+.ce-symbol sub,.ce-symbol sup {
+  position:relative;
+  font-size:.74em;
+  line-height:0;
+  vertical-align:baseline;
+}
+.ce-symbol sub { bottom:-.25em; margin-inline-start:.035em }
+.ce-symbol sup { top:-.47em }
+svg .ce-symbol { display:inline }
+.netsvg .ce-symbol tspan { stroke-width:3px }
+
+.formula:has(.ce-equation) {
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  column-gap:1.5em;
+  row-gap:.75em;
+  white-space:normal;
+  min-width:0;
+}
+.ce-equation {
+  max-width:100%;
+  line-height:1.95;
+  overflow-wrap:break-word;
+  font-variant-numeric:lining-nums;
+}
+.ce-equation math {
+  font-size:1.18em;
+  font-weight:normal;
+  vertical-align:middle;
+  color:inherit;
+  margin-inline:.08em;
+}
+.ce-equation mtext { font-family:'Plus Jakarta Sans Variable','Segoe UI',sans-serif; font-size:.84em; font-weight:570 }
+.ce-equation msub mtext { font-size:.72em }
+@media(max-width:540px){
+  .formula:has(.ce-equation) {padding:14px;column-gap:1.15em}
+  .ce-equation math {font-size:1.08em}
+}

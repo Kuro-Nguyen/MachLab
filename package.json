@@ -9,7 +9,7 @@
   "scripts": {
     "start": "node scripts/serve.cjs",
     "build": "node scripts/build-cloud.cjs",
-    "test": "node test/numerical.cjs && node test/app.cjs",
+    "test": "node test/numerical.cjs && node test/notation.cjs && node test/app.cjs",
     "emulators": "firebase emulators:start --only auth,firestore --project demo-machlab",
     "test:firebase": "firebase emulators:exec --project demo-machlab --only auth,firestore \"node test/firestore.cjs && node test/auth.cjs && node test/sync.cjs\"",
     "stage:vercel": "npm run build && node scripts/stage-vercel.cjs"

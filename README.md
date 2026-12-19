@@ -18,6 +18,7 @@
 | Mạch lọc | Đáp ứng tần số, RC, Sallen–Key và thông dải đa hồi tiếp | 7 | 100 | 10 |
 | **Tổng** | | **48** | **600** | **60** |
 
+- **[Sổ tay công thức](https://machlab-ce124.vercel.app/#notes)** trình bày chỉ số, phân số và căn thức. Gõ `VAK` hoặc `V_AK` để tìm $V_{AK} = V_A - V_K$. Chữ đầu tiên ở chỉ số cho biết điện thế được lấy trước khi trừ.
 - **Phòng lab** cho phép thay đổi thông số, đo hiệu điện thế giữa hai nút và quan sát dòng quy ước. Trong ví dụ nguồn 12 V, hãy dự đoán điện thế sau diode rồi so sánh dòng ở hai nhánh tải.
 - **Trắc nghiệm** gồm 50 câu lý thuyết và 50 câu vận dụng mỗi chương. Mỗi dạng tính toán có hai bộ dữ kiện. Đề tổng hợp có 12 câu trong 20 phút.
 - **Tự luận** gồm 5 bài vận dụng và 5 bài vận dụng cao mỗi chương. Có thể vẽ tay, nhập lời giải và chọn luyện tự do hoặc bấm giờ. Đề tổng hợp chọn một bài mỗi chương trong 90 phút.
@@ -116,6 +117,7 @@ Lệnh đầu kiểm tra nội dung, đáp án, cách chọn đề, chấm đi�
 | Đường dẫn | Trách nhiệm |
 | --- | --- |
 | `dist/index.html`, `dist/app.js` | Điều hướng theo hash, bài học và hồ sơ |
+| `dist/notation.js`, `dist/notation.css` | Dàn công thức bằng MathML, chỉ số trong văn bản và nhãn SVG. Kiểm thử ký hiệu nằm trong `test/notation.cjs` |
 | `dist/course.js`, `dist/quiz*.js` | Nội dung học và ngân hàng trắc nghiệm |
 | `dist/papers.js`, `dist/paper-bank.js`, `dist/written.js` | Đề tự luận, tiêu chí và bài làm. ID 12 dành riêng cho đề tổng hợp |
 | `dist/diagrams.js`, `dist/circuits.js`, `dist/walk.js`, `dist/labs.js` | Sơ đồ SVG và mô phỏng |

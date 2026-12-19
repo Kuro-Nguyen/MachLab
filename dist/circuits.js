@@ -184,7 +184,7 @@ function flowPage(id){
 let c=id===12?0:id>>1,p=getCircuit(id)
 return `${crumb('lab/'+c,'Phòng lab')}${title('Dòng điện và điện áp','Chọn “Theo dấu áp” để xem điện thế thay đổi khi di chuyển que đo qua từng linh kiện.')}
 <div class="tabs chips">${join(chapters,(t,j)=>link(t,'flow/'+2*j,c===j?'on':''))}</div>
-<div class="flowLayout"><section>${explorer(id)}</section><aside><div class="panel"><h3>${chapters[c]}</h3>${join(c?[2*c,2*c+1,12]:[12,0,1],j=>link(ic(j===12?'bolt':'activity')+getCircuit(j)[0],'flow/'+j,'sideLink '+(j===id?'here':'')))}</div><div class="panel"><h3>Đọc sơ đồ</h3><p>${p[3]}</p>${refPaper(p)}${id===12?link('Ôn mô hình diode','lesson/2/0','btn light full'):link('Thử sức tự luận','written/'+id,'btn full')}</div></aside></div>`
+<div class="flowLayout" data-topic="${c}"><section>${explorer(id)}</section><aside><div class="panel"><h3>${chapters[c]}</h3>${join(c?[2*c,2*c+1,12]:[12,0,1],j=>link(ic(j===12?'bolt':'activity')+getCircuit(j)[0],'flow/'+j,'sideLink '+(j===id?'here':'')))}</div><div class="panel"><h3>Đọc sơ đồ</h3><p>${p[3]}</p>${refPaper(p)}${id===12?link('Ôn mô hình diode','lesson/2/0','btn light full'):link('Thử sức tự luận','written/'+id,'btn full')}</div></aside></div>`
 }
 function explorer(id){
 let p=getCircuit(id),a=ctl[id],ph=a[1]==='°'
